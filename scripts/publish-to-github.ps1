@@ -1,6 +1,6 @@
 # Creates github.com/$Owner/$Repo (if missing), sets origin, pushes main.
 # Requires environment variable GITHUB_TOKEN:
-#   Classic PAT: scope "repo". Create at: Settings → Developer settings → Personal access tokens.
+#   Classic PAT: scope "repo". Create at: Settings - Developer settings - Personal access tokens.
 #   Fine-grained PAT: Contents read/write on the target repo.
 #
 # Usage (run from repo root or anywhere):
@@ -24,8 +24,8 @@ Set a token first, then run this script again:
   $env:GITHUB_TOKEN = "paste_your_token_here"
   .\scripts\publish-to-github.ps1
 
-Create a token: GitHub.com → Settings → Developer settings → Personal access tokens.
-(Or use GitHub Desktop → Publish repository — no script or token needed.)
+Create a token: GitHub.com - Settings - Developer settings - Personal access tokens.
+(Or use GitHub Desktop - Publish repository; no script or token needed.)
 '@
     exit 1
 }
@@ -59,7 +59,7 @@ try {
 if (-not $exists) {
     $body = @{
         name        = $RepoName
-        description = "Education portal — FastAPI + React + Docker"
+        description = "Education portal: FastAPI, React, Docker"
         private     = [bool]$Private
         auto_init   = $false
     } | ConvertTo-Json
@@ -67,7 +67,7 @@ if (-not $exists) {
     Write-Host "Creating $Owner/$RepoName on GitHub..."
     Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Headers $headers -Method Post -Body $body -ContentType "application/json"
 } else {
-    Write-Host "Repository $Owner/$RepoName already exists — pushing only."
+    Write-Host "Repository $Owner/$RepoName already exists; pushing only."
 }
 
 $remoteUrl = "https://github.com/$Owner/$RepoName.git"
