@@ -48,7 +48,22 @@ Vite dev server proxies `/api` to `http://localhost:4000`.
 
 ## GitHub
 
+**Clone does not create a repo.** *Clone* downloads a repo that **already** exists on GitHub. To create your **`education-project`** (or whatever you name it) on GitHub from this computer, use **Publish repository** in GitHub Desktop (see below) or push to an empty repo you create on the website.
+
 Use the website at [github.com](https://github.com) (no extra tools required).
+
+### Create the repo in one step (GitHub Desktop — recommended)
+
+Your code is only on disk until you **publish** it.
+
+1. Open **GitHub Desktop**.
+2. **File → Add local repository…** → **Choose…** → select this folder:  
+   `C:\Users\ADMIN\OneDrive\TESTING MOU 1\sample project`
+3. With that repository selected, use **Repository → Publish repository…** (or the **Publish repository** button on the toolbar).
+4. Name the GitHub repository (e.g. `education-project`), pick the owner (`avarunreddy3699-ops` or your user), public or private, then **Publish**.
+5. After it finishes, the repo exists on GitHub and will appear in your Desktop sidebar. **Fetch origin** is optional; you already pushed when publishing.
+
+If **Publish repository** is missing or greyed out, sign in under **File → Options → Accounts**, or check **Repository → Repository settings** for a remote that was added by mistake.
 
 1. Sign in and click **New repository**. Name it (for example `education-project`), leave it empty (no README), create it.
 2. In your project folder, connect that repository and push (replace the URL with yours):
