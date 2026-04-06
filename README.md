@@ -68,6 +68,16 @@ git push -u origin main
 
 If you have local changes to commit first: `git add .`, then `git commit -m "Your message"`, then `git push`.
 
+### GitHub Desktop (repo not showing in the list)
+
+GitHub Desktop only lists repositories you have **added** or **cloned** in the app. Creating a repo on github.com does **not** add it to the sidebar by itself.
+
+1. **Add this folder:** **File → Add local repository…** → **Choose…** → select your project folder (for example `…\sample project` on OneDrive). If Git says “not a repo,” click **create a repository** only if you have no `.git` folder here (this project already has one).
+2. **Point `origin` at the new GitHub repo:** **Repository → Repository settings… → Remote** → set **Primary remote repository** to the same URL GitHub shows (e.g. `https://github.com/YOUR_USERNAME/your-new-repo.git`). If you have not set a remote yet, use **Repository → Repository settings… → Remote** and paste that URL, or in a terminal in this folder run `git remote add origin <that-url>` once.
+3. **Publish / Push:** Use **Publish repository** (if offered) or **Repository → Push** so `main` exists on GitHub. After that, the repo appears under your GitHub account in Desktop like your other projects.
+
+If Desktop still shows only `sample-project`, that is a **different folder**; your education project lives in this workspace path until you add that path in step 1.
+
 ## License
 
 Sample project — use and modify freely.
