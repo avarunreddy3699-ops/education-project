@@ -48,23 +48,25 @@ Vite dev server proxies `/api` to `http://localhost:4000`.
 
 ## GitHub
 
-1. Create a new repository on GitHub (for example `education-project`).
-2. From this project folder:
+Use the website at [github.com](https://github.com) (no extra tools required).
+
+1. Sign in and click **New repository**. Name it (for example `education-project`), leave it empty (no README), create it.
+2. In your project folder, connect that repository and push (replace the URL with yours):
 
    ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: education portal with Docker"
-   git branch -M main
    git remote add origin https://github.com/YOUR_USERNAME/education-project.git
+   git branch -M main
    git push -u origin main
    ```
 
-If you use the [GitHub CLI](https://cli.github.com/):
+If `origin` already exists, update it instead:
 
 ```bash
-gh repo create education-project --private --source=. --remote=origin --push
+git remote set-url origin https://github.com/YOUR_USERNAME/education-project.git
+git push -u origin main
 ```
+
+If you have local changes to commit first: `git add .`, then `git commit -m "Your message"`, then `git push`.
 
 ## License
 
