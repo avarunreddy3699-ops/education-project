@@ -65,6 +65,18 @@ Your code is only on disk until you **publish** it.
 
 If **Publish repository** is missing or greyed out, sign in under **File → Options → Accounts**, or check **Repository → Repository settings** for a remote that was added by mistake.
 
+### Automated publish (script + token)
+
+If you prefer not to use Desktop’s Publish button, from the project root in PowerShell:
+
+```powershell
+$env:GITHUB_TOKEN = "your_classic_or_fine_grained_token"
+.\scripts\publish-to-github.ps1
+```
+
+Optional: `.\scripts\publish-to-github.ps1 -Owner "your-login" -RepoName "education-project" -Private`  
+The script creates `https.github.com/Owner/RepoName` if it does not exist, sets `origin`, and runs `git push -u origin main`. Your token must allow creating repositories (classic: **repo** scope).
+
 1. Sign in and click **New repository**. Name it (for example `education-project`), leave it empty (no README), create it.
 2. In your project folder, connect that repository and push (replace the URL with yours):
 
